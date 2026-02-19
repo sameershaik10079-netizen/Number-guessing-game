@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Number Guessing Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input {
+            padding: 8px;
+            width: 100px;
+            margin: 10px;
+        }
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Number Guessing Game</h2>
+    <p>Guess a number between 1 and 100</p>
+    
+    <input type="number" id="guessInput" min="1" max="100">
+    <button onclick="checkGuess()">Guess</button>
+    <button onclick="resetGame()">Reset</button>
+    
+    <p id="message"></p>
+</div>
+
+<script>
+    let randomNumber = Math.floor(Math.random() * 100) + 1;
+    let attempts = 0;
+
+    function checkGuess() {
+        let userGuess = Number(document.getElementById("guessInput").value);
+        let message = document.getElementById("message");
+        attempts++;
+
+        if (!userGuess) {
+            message.textContent = "Please enter a valid number!";
+            return;
+        }
+
+        if (userGuess === randomNumber) {
+            message.textContent = "🎉 Correct! You guessed it in " + attempts + " attempts.";
+        } else if (userGuess > randomNumber) {
+            message.textContent = "Too High! Try a smaller number.";
+        } else {
+            message.textContent = "Too Low! Try a bigger number.";
+        }
+    }
+
+    function resetGame() {
+        randomNumber = Math.floor(Math.random() * 100) + 1;
+        attempts = 0;
+        document.getElementById("message").textContent = "";
+        document.getElementById("guessInput").value = "";
+    }
+</script>
+
+</body>
+</html>
